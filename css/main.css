@@ -1,0 +1,146 @@
+/* ===== базовое ===== */
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif;
+  overflow-x: hidden;          /* страховка: не должно быть горизонтальной прокрутки */
+}
+
+header, main {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--space);
+  min-width: 0;                 /* разрешаем сжиматься */
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space);
+  flex-wrap: wrap;              /* на мобильных кнопка темы переносится */
+}
+
+main { min-width: 0; }
+
+/* ===== сетки ===== */
+.stats,
+.projects,
+.toolbar {
+  display: grid;
+  gap: var(--space);
+  margin-block: var(--space);
+  min-width: 0;
+}
+
+/* мобильный: одна колонка по умолчанию */
+.stats { grid-template-columns: 1fr; }
+.toolbar { grid-template-columns: 1fr; }
+.projects { grid-template-columns: 1fr; }
+
+/* ===== карточки и панели ===== */
+.stats > div,
+.project {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.stats strong { display: block; font-size: 1.5rem; }
+
+.project h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.project p  { margin: 0 0 8px; }
+
+/* ===== элементы формы ===== */
+button, input, select, textarea {
+  font: inherit;
+  max-width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+button {
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 0;
+}
+
+label { display: grid; gap: 4px; min-width: 0; }
+
+progress {
+  width: 100%;
+  max-width: 100%;
+  height: 10px;
+}
+
+/* ===== диалог ===== */
+dialog {
+  max-width: min(480px, 90vw);
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space);
+}
+
+dialog form { display: grid; gap: var(--space); }
+dialog menu { display: flex; gap: var(--space); justify-content: flex-end; margin: 0; padding: 0; }
+
+#form-error { color: #b00020; margin: 0; min-height: 1.2em; }
+
+/* ===== фокус и скрытие ===== */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+/* ===== планшет ===== */
+@media (min-width: 640px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* 4 колонки: поиск, фильтр, кнопка "Списком", кнопка "Новый проект" */
+  .toolbar { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto auto; align-items: end; }
+}
+
+/* ===== ноутбук ===== */
+@media (min-width: 768px) {
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ===== десктоп ===== */
+@media (min-width: 1024px) {
+  .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1440px) {
+  .projects { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ===== ИНДИВИДУАЛЬНЫЙ ВАРИАНТ: РЕЖИМ СПИСКА ===== */
+.projects[data-view="list"] {
+  grid-template-columns: 1fr; /* принудительно одна колонка */
+}
+
+.projects[data-view="list"] .project {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  align-items: center;
+  gap: var(--space);
+}
+
+/* На мобильных в режиме списка карточка возвращается в столбик */
+@media (max-width: 640px) {
+  .projects[data-view="list"] .project {
+    grid-template-columns: 1fr;
+  }
+}
